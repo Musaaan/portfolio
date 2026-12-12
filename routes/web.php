@@ -5,6 +5,8 @@ use App\Http\Controllers\ProjectController;
 use App\Models\Project;
 use Inertia\Inertia;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\Admin\ContactMessageController as AdminMessageController;
 
 Route::get('/', function () {
     return Inertia::render('home', [
@@ -25,6 +27,12 @@ Route::middleware(['auth', 'verified'])
     ->name('admin.')
     ->group(function () {
         Route::resource('projects', AdminProjectController::class)->except('show');
+        Route::resource('messages', AdminMessageController::class)->only(['index', 'update', 'destroy']);
     });
-    
+
+Route::get('/contact', [ContactController::class, 'show'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:5,10')
+    ->name('contact.store');
+
 require __DIR__.'/settings.php';

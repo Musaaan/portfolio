@@ -10,7 +10,7 @@ export default function About() {
                 <h1 className="text-3xl font-bold">About me</h1>
 
                 <p className="mt-6 leading-relaxed text-muted-foreground">
-                    Write a short introduction here: who you are, what you do, and what you are learning right now.
+                    Penyalahgunaan dan Perbudakan Kecerdasan Buatan 
                 </p>
 
                 <h2 className="mt-10 text-xl font-semibold">Skills</h2>

@@ -19,7 +19,7 @@ void createInertiaApp({
                 return AuthLayout;
             case name.startsWith('settings/'):
                 return [AppLayout, SettingsLayout];
-            case name === 'home' || name === 'about' || name.startsWith('projects/'):
+            case name === 'home' || name === 'about' || name === 'contact' ||name.startsWith('projects/'):
                 return PublicLayout;
             default:
                 return AppLayout;

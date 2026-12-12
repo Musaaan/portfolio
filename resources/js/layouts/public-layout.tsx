@@ -1,10 +1,13 @@
 import { Link, usePage } from '@inertiajs/react';
 import type { PropsWithChildren } from 'react';
+import { socials } from '@/lib/socials';
 
 const links = [
     { href: '/', label: 'Home' },
     { href: '/projects', label: 'Projects' },
     { href: '/about', label: 'About' },
+    { href: '/contact', label: 'Contact' },
+
 ];
 
 export default function PublicLayout({ children }: PropsWithChildren) {
@@ -38,8 +41,29 @@ export default function PublicLayout({ children }: PropsWithChildren) {
             <div className="flex-1">{children}</div>
 
             <footer className="border-t">
-                <div className="mx-auto max-w-5xl px-6 py-6 text-sm text-muted-foreground">
-                    © {new Date().getFullYear()} · Built with Laravel &amp; React
+                <div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+                    <p>© {new Date().getFullYear()} · Built with Laravel &amp; React</p>
+
+                    <ul className="flex flex-wrap gap-4">
+                        {socials.map((social) => (
+                            <li key={social.label}>
+                                {social.href ? (
+                                    <a
+                                        href={social.href}
+                                        target={social.href.startsWith('http') ? '_blank' : undefined}
+                                        rel="noreferrer"
+                                        className="hover:text-foreground"
+                                    >
+                                        {social.label}
+                                    </a>
+                                ) : (
+                                    <span>
+                                        {social.label}: {social.text}
+                                    </span>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </footer>
         </div>
