@@ -15,7 +15,7 @@ export default function Home({ featured }: { featured: Project[] }) {
             <main className="mx-auto max-w-5xl px-6 py-16">
                 <section>
                     <p className="text-sm text-muted-foreground">Hi, I'm</p>
-                    <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Your Name</h1>
+                    <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Muhammad Ihsan</h1>
                     <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
                         Web developer who enjoys building with Laravel and React, and spends a little too much time on Arknights and Tekken.
                     </p>
