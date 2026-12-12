@@ -1,0 +1,47 @@
+import { Link, usePage } from '@inertiajs/react';
+import type { PropsWithChildren } from 'react';
+
+const links = [
+    { href: '/', label: 'Home' },
+    { href: '/projects', label: 'Projects' },
+    { href: '/about', label: 'About' },
+];
+
+export default function PublicLayout({ children }: PropsWithChildren) {
+    const { url } = usePage();
+
+    const isActive = (href: string) => (href === '/' ? url === '/' : url.startsWith(href));
+
+    return (
+        <div className="flex min-h-screen flex-col">
+            <header className="border-b">
+                <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+                    <Link href="/" className="text-lg font-bold">
+                        Portfolio
+                    </Link>
+
+                    <ul className="flex gap-6 text-sm">
+                        {links.map((link) => (
+                            <li key={link.href}>
+                                <Link
+                                    href={link.href}
+                                    className={isActive(link.href) ? 'font-semibold' : 'text-muted-foreground hover:text-foreground'}
+                                >
+                                    {link.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            </header>
+
+            <div className="flex-1">{children}</div>
+
+            <footer className="border-t">
+                <div className="mx-auto max-w-5xl px-6 py-6 text-sm text-muted-foreground">
+                    © {new Date().getFullYear()} · Built with Laravel &amp; React
+                </div>
+            </footer>
+        </div>
+    );
+}
