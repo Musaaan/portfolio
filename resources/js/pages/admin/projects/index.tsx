@@ -1,6 +1,5 @@
 import { Head, Link, router } from '@inertiajs/react';
 
-
 type Project = {
     id: number;
     title: string;
@@ -10,7 +9,6 @@ type Project = {
 };
 
 export default function Index({ projects }: { projects: Project[] }) {
-    
     const destroy = (project: Project) => {
         if (confirm(`Delete "${project.title}"?`)) {
             router.delete(`/admin/projects/${project.id}`);
@@ -41,19 +39,23 @@ export default function Index({ projects }: { projects: Project[] }) {
                         <tbody>
                             {projects.map((project) => (
                                 <tr key={project.id} className="border-b last:border-0">
-                                    {project.image && (
-                                        <img
-                                            src={`/storage/${project.image}`}
-                                            alt={project.title}
-                                            className="mb-4 aspect-video w-full rounded-lg object-cover"
-                                        />
-                                    )}
-                                    <td className="px-4 py-3 font-medium">{project.title}</td>
+                                    <td className="px-4 py-3">
+                                        <div className="flex items-center gap-3">
+                                            {project.image && (
+                                                <img
+                                                    src={`/storage/${project.image}`}
+                                                    alt=""
+                                                    className="h-10 w-16 rounded object-cover"
+                                                />
+                                            )}
+                                            <span className="font-medium">{project.title}</span>
+                                        </div>
+                                    </td>
                                     <td className="px-4 py-3 text-muted-foreground">{project.slug}</td>
                                     <td className="px-4 py-3">{project.is_featured ? 'Yes' : '-'}</td>
                                     <td className="px-4 py-3">
                                         <div className="flex justify-end gap-4">
-                                            <Link href={`/admin/projects/${project.id}/edit`} className="mr-4 underline">
+                                            <Link href={`/admin/projects/${project.id}/edit`} className="underline">
                                                 Edit
                                             </Link>
                                             <button onClick={() => destroy(project)} className="text-red-500 underline">
