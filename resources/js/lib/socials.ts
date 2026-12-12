@@ -6,8 +6,8 @@ export type Social = {
 
 // Ganti semua nilai di bawah ini dengan milik Anda.
 export const socials: Social[] = [
-    { label: 'Email', text: 'you@example.com', href: 'mailto:you@example.com' },
-    { label: 'GitHub', text: 'github.com/your-username', href: 'https://github.com/your-username' },
-    { label: 'Discord', text: 'your_username', href: null },
-    { label: 'Instagram', text: '@your-username', href: 'https://instagram.com/your-username' },
+    { label: 'Email', text: 'mi5011487@gmail.com', href: 'mailto:mi5011487@gmail.com' },
+    { label: 'GitHub', text: 'github.com/Musaaan', href: 'https://github.com/Musaaan' },
+    { label: 'Discord', text: 'len0v0', href: null },
+    { label: 'Instagram', text: '@mu.saan_', href: 'https://instagram.com/mu.saan_' },
 ];
