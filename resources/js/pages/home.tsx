@@ -14,20 +14,27 @@ export default function Home({ featured }: { featured: Project[] }) {
             <Head title="Home" />
             <main className="mx-auto max-w-5xl px-6 py-16">
                 <section>
+                    <span className="mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs">
+                    <span className="size-2 rounded-full bg-green-500" />
+                        Open to full-time and remote roles
+                    </span>
                     <p className="text-sm text-muted-foreground">Hi, I'm</p>
-                    <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Muhammad Ihsan</h1>
-                    <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-                        Web developer who enjoys building with Laravel and React, and spends a little too much time on Arknights and Tekken.
-                    </p>
-
-                    <div className="mt-8 flex gap-4">
-                        <Link href="/projects" className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground">
-                            View projects
-                        </Link>
-                        <Link href="/about" className="rounded-lg border px-5 py-2.5 text-sm font-medium">
-                            About me
-                        </Link>
-                    </div>
+                        <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Muhammad Ihsan</h1>
+                            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+                                Web and Android developer. I build websites and apps with Laravel, React, and Kotlin, and I like turning uncertain problems
+                                into clear, working systems.
+                            </p>
+                        <div className="mt-8 flex flex-wrap gap-4">
+                            <Link href="/projects" className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground">
+                                View projects
+                            </Link>
+                            <a href="/cv.pdf" className="rounded-lg border px-5 py-2.5 text-sm font-medium">
+                                Download CV
+                            </a>
+                            <Link href="/contact" className="rounded-lg border px-5 py-2.5 text-sm font-medium">
+                                Contact me
+                            </Link>
+                        </div>
                 </section>
 
                 {featured.length > 0 && (

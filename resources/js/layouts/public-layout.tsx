@@ -6,9 +6,8 @@ const links = [
     { href: '/', label: 'Home' },
     { href: '/projects', label: 'Projects' },
     { href: '/about', label: 'About' },
-    { href: '/contact', label: 'Contact' },
     { href: '/hobbies', label: 'Hobbies' },
-
+    { href: '/contact', label: 'Contact' },
 ];
 
 export default function PublicLayout({ children }: PropsWithChildren) {
