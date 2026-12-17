@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid, FolderKanban, Mail, Star} from 'lucide-react';
+import { BookOpen, FolderGit2, LayoutGrid, FolderKanban, Mail, Star, Sword} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -36,6 +36,11 @@ const mainNavItems: NavItem[] = [
         title: 'Operators',
         href: '/admin/operators',
         icon: Star,
+    },
+        {
+    title: 'Tekken',
+    href: '/admin/tekken',
+    icon: Sword,
     },
 ];
 

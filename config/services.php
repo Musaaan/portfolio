@@ -34,5 +34,10 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    
+    'ewgf' => [
+    'token' => env('EWGF_API_TOKEN'),
+    'base_url' => 'https://api.ewgf.gg',
+    ],
 
 ];

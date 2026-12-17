@@ -8,7 +8,8 @@ use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Admin\ContactMessageController as AdminMessageController;
 use App\Http\Controllers\HobbyController;
-use App\Http\Controllers\Admin\FavoriteOperatorController as AdminOperatorController;
+use App\Http\Controllers\Admin\FavoriteOperatorController as AdminOperatorController;use App\Http\Controllers\Admin\TekkenProfileController as AdminTekkenController;
+
 
 Route::get('/', function () {
     return Inertia::render('home', [
@@ -31,6 +32,8 @@ Route::middleware(['auth', 'verified'])
         Route::resource('projects', AdminProjectController::class)->except('show');
         Route::resource('messages', AdminMessageController::class)->only(['index', 'update', 'destroy']);
         Route::resource('operators', AdminOperatorController::class)->except('show');
+        Route::get('tekken', [AdminTekkenController::class, 'edit'])->name('tekken.edit');
+        Route::put('tekken', [AdminTekkenController::class, 'update'])->name('tekken.update');
     });
 
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
