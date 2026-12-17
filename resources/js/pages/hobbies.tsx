@@ -1,6 +1,8 @@
 import { Head } from '@inertiajs/react';
 import OperatorCarousel from '@/components/operator-carousel';
 import type { Operator } from '@/components/operator-carousel';
+import TekkenStats from '@/components/tekken-stats';
+import type { TekkenStatsData } from '@/components/tekken-stats';
 
 type Tekken = {
     tekken_id: string | null;
@@ -24,8 +26,15 @@ function Stat({ label, value }: { label: string; value: string | number | null }
     );
 }
 
-export default function Hobbies({ operators, tekken }: { operators: Operator[]; tekken: Tekken }) {
-    return (
+export default function Hobbies({
+    operators,
+    tekken,
+    tekkenStats,
+}: {
+    operators: Operator[];
+    tekken: Tekken;
+    tekkenStats: TekkenStatsData | null;
+}) {    return (
         <>
             <Head title="Hobbies" />
             <main className="mx-auto max-w-5xl px-6 py-12">
@@ -73,6 +82,7 @@ export default function Hobbies({ operators, tekken }: { operators: Operator[]; 
                                     View full stats on ewgf.gg
                                 </a>
                             )}
+                            <TekkenStats stats={tekkenStats} />
                         </>
                     )}
                 </section>
